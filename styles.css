@@ -22,7 +22,10 @@
     --border-input: rgba(255, 255, 255, 0.12);
 
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    --font-display: 'Rajdhani', sans-serif;
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-tech: 'Chakra Petch', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: var(--font-heading);
 
     --radius-sm: 10px;
     --radius-md: 18px;
@@ -30,18 +33,18 @@
 
     /* Sombras multicapa y brillo luminoso */
     --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35),
-                 inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        inset 0 1px 0 rgba(255, 255, 255, 0.05);
     --shadow-md: 0 16px 36px -10px rgba(0, 0, 0, 0.55),
-                 0 4px 12px -4px rgba(0, 0, 0, 0.35),
-                 inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        0 4px 12px -4px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
     --shadow-lg: 0 26px 56px -14px rgba(0, 0, 0, 0.72),
-                 0 10px 24px -6px rgba(0, 0, 0, 0.45),
-                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        0 10px 24px -6px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
     --shadow-glow: 0 0 28px rgba(255, 183, 0, 0.36),
-                   0 10px 24px -6px rgba(0, 0, 0, 0.5);
+        0 10px 24px -6px rgba(0, 0, 0, 0.5);
     --shadow-card-glow: 0 20px 44px -12px rgba(0, 0, 0, 0.65),
-                        0 0 32px -8px rgba(255, 183, 0, 0.22),
-                        inset 0 1px 0 rgba(255, 210, 76, 0.18);
+        0 0 32px -8px rgba(255, 183, 0, 0.22),
+        inset 0 1px 0 rgba(255, 210, 76, 0.18);
 
     --transition-base: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -170,9 +173,9 @@ body::before {
     overflow: hidden;
     box-shadow: var(--shadow-sm), 0 0 18px rgba(255, 183, 0, 0.2);
     transition: transform var(--transition-base),
-                box-shadow var(--transition-base),
-                filter var(--transition-base),
-                border-color var(--transition-base);
+        box-shadow var(--transition-base),
+        filter var(--transition-base),
+        border-color var(--transition-base);
 }
 
 .btn:hover,
@@ -218,8 +221,8 @@ body::before {
     z-index: 1000;
     border-bottom: 1px solid var(--border-subtle);
     transition: padding var(--transition-base),
-                background-color var(--transition-base),
-                box-shadow var(--transition-base);
+        background-color var(--transition-base),
+        box-shadow var(--transition-base);
 }
 
 .navbar.scrolled {
@@ -377,12 +380,13 @@ body::before {
 .hero h1.hero-title,
 .hero h2.hero-title {
     font-family: var(--font-display);
-    font-size: clamp(2.4rem, 4.6vw, 4.15rem);
-    line-height: 1.02;
-    letter-spacing: -0.02em;
+    font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+    line-height: 1.18;
+    letter-spacing: -0.01em;
     margin: 0 0 1.25rem;
     color: var(--text-primary);
     font-weight: 700;
+    max-width: 650px;
     text-wrap: balance;
     animation: fadeInDown 0.85s ease-out 0.1s both;
 }
@@ -429,10 +433,10 @@ body::before {
     border-radius: 999px;
     letter-spacing: 0.01em;
     transition: border-color var(--transition-base),
-                color var(--transition-base),
-                background-color var(--transition-base),
-                box-shadow var(--transition-base),
-                transform var(--transition-base);
+        color var(--transition-base),
+        background-color var(--transition-base),
+        box-shadow var(--transition-base),
+        transform var(--transition-base);
 }
 
 .hero-tags li a:hover,
@@ -475,8 +479,8 @@ body::before {
     border: 1px solid rgba(255, 183, 0, 0.3);
     box-shadow: var(--shadow-lg), 0 0 38px -10px rgba(255, 183, 0, 0.28);
     transition: transform var(--transition-base),
-                border-color var(--transition-base),
-                box-shadow var(--transition-base);
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
 }
 
 .hero-media:hover {
@@ -613,8 +617,8 @@ body::before {
     align-items: flex-start;
     text-align: left;
     transition: transform var(--transition-base),
-                border-color var(--transition-base),
-                box-shadow var(--transition-base);
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
 }
 
 .bento-card::before {
@@ -806,8 +810,8 @@ body::before {
     align-items: flex-start;
     text-align: left;
     transition: transform var(--transition-base),
-                border-color var(--transition-base),
-                box-shadow var(--transition-base);
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
 }
 
 .capacidad-card:hover {
@@ -925,8 +929,8 @@ body::before {
     color: var(--text-primary);
     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.25);
     transition: border-color var(--transition-base),
-                box-shadow var(--transition-base),
-                background-color var(--transition-base);
+        box-shadow var(--transition-base),
+        background-color var(--transition-base);
 }
 
 .form-group input::placeholder,
@@ -941,7 +945,7 @@ body::before {
     outline: none;
     background-color: var(--bg-surface);
     box-shadow: 0 0 0 3px rgba(255, 183, 0, 0.2),
-                inset 0 2px 6px rgba(0, 0, 0, 0.25);
+        inset 0 2px 6px rgba(0, 0, 0, 0.25);
 }
 
 .form-group textarea {
@@ -1109,10 +1113,10 @@ footer p::after {
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-sm);
     transition: transform var(--transition-base),
-                color var(--transition-base),
-                background-color var(--transition-base),
-                border-color var(--transition-base),
-                box-shadow var(--transition-base);
+        color var(--transition-base),
+        background-color var(--transition-base),
+        border-color var(--transition-base),
+        box-shadow var(--transition-base);
 }
 
 .social-icons a:hover,
@@ -1145,9 +1149,9 @@ footer p::after {
     z-index: 999;
     box-shadow: var(--shadow-md);
     transition: opacity var(--transition-base),
-                visibility var(--transition-base),
-                transform var(--transition-base),
-                box-shadow var(--transition-base);
+        visibility var(--transition-base),
+        transform var(--transition-base),
+        box-shadow var(--transition-base);
 }
 
 .back-to-top.show {
@@ -1180,6 +1184,7 @@ footer p::after {
         opacity: 0;
         transform: translateY(-24px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1191,6 +1196,7 @@ footer p::after {
         opacity: 0;
         transform: translateY(24px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1201,6 +1207,7 @@ footer p::after {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
@@ -1347,4 +1354,142 @@ footer p::after {
         opacity: 1;
         transform: none;
     }
+}
+
+/* ==========================================================================
+   Tipografía Industrial / Metalúrgica (Clases y Secciones)
+   ========================================================================== */
+.font-sans {
+    font-family: var(--font-sans);
+}
+
+.font-heading {
+    font-family: var(--font-heading);
+}
+
+.font-tech {
+    font-family: var(--font-tech);
+}
+
+.font-mono {
+    font-family: var(--font-mono);
+}
+
+.hero-title,
+.section-header h2 {
+    font-family: var(--font-heading);
+}
+
+.section-eyebrow,
+.servicio h3,
+.capacidad-card h3,
+.contact-info h3 {
+    font-family: var(--font-tech);
+}
+
+.bento-badge,
+.hero-media-badge,
+.bento-index,
+.hero-tags a,
+.stat-number {
+    font-family: var(--font-mono);
+}
+
+body,
+p,
+.hero-subtitle,
+.servicio p,
+.capacidad-card p {
+    font-family: var(--font-sans);
+}
+
+/* ==========================================================================
+   Toast Notifications (Dark Technical UI)
+   ========================================================================== */
+.toast-container {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    max-width: 380px;
+    width: calc(100vw - 2.5rem);
+    pointer-events: none;
+}
+
+.toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    background: var(--bg-card-elevated);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+    color: var(--text-primary);
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.toast-success {
+    border-color: rgba(16, 185, 129, 0.35);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.65), 0 0 24px -6px rgba(16, 185, 129, 0.22);
+}
+
+.toast-icon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+}
+
+.toast-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast-title {
+    display: block;
+    font-family: var(--font-tech);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.15rem;
+}
+
+.toast-description {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    line-height: 1.4;
+    color: var(--text-secondary);
+}
+
+.toast-close {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 1.2rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 0.2rem;
+    transition: color 0.2s ease;
+}
+
+.toast-close:hover {
+    color: var(--text-primary);
 }
