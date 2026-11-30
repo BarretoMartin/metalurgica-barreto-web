@@ -10,21 +10,15 @@ const INITIAL_FORM_STATE = {
 
 const WORK_TYPES = [
   "Estructuras Residenciales",
-  "Zinguería / Canaletas",
+  "Zinguería en General",
   "Corte Láser",
   "Extractores Eólicos",
-  "Herrería General",
+  "Herrería a Medida",
 ];
 
-const FORMSPREE_ENDPOINT = "https://formspree.io/f/xyewoljd";
+const WEB3FORMS_ACCESS_KEY = "a52d0ee7-dab2-4ae5-90aa-cfdfde8d72ec";
 
-/**
- * Formulario de contacto para Metalúrgica Barreto conectado a Formspree.
- * @param {{ formspreeEndpoint?: string }} props
- */
-export default function ContactoForm({
-  formspreeEndpoint = FORMSPREE_ENDPOINT,
-}) {
+export default function ContactoForm() {
   const [formData, setFormData] = useState(INITIAL_FORM_STATE);
   const [status, setStatus] = useState("idle"); // "idle" | "loading" | "success" | "error"
   const [errorMessage, setErrorMessage] = useState("");
@@ -42,36 +36,33 @@ export default function ContactoForm({
     setErrorMessage("");
 
     try {
-      const response = await fetch(formspreeEndpoint, {
+      const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
         body: JSON.stringify({
-          nombre: formData.nombre.trim(),
-          telefono: formData.telefono.trim(),
+          access_key: WEB3FORMS_ACCESS_KEY,
+          name: formData.nombre.trim(),
+          phone: formData.telefono.trim(),
           email: formData.email.trim(),
-          tipoTrabajo: formData.tipoTrabajo,
-          mensaje: formData.mensaje.trim(),
-          _subject: `Nueva consulta web - ${formData.tipoTrabajo || "Metalúrgica Barreto"}`,
+          work_type: formData.tipoTrabajo,
+          message: formData.mensaje.trim(),
+          subject: `Nueva consulta web - ${formData.tipoTrabajo || "Metalúrgica Barreto"}`,
         }),
       });
 
-      const data = await response.json().catch(() => ({}));
+      const data = await response.json();
 
-      if (!response.ok) {
-        const apiError = Array.isArray(data?.errors)
-          ? data.errors.map((err) => err.message).join(", ")
-          : null;
+      if (data.success) {
+        setFormData(INITIAL_FORM_STATE);
+        setStatus("success");
+      } else {
         throw new Error(
-          apiError ||
-            "No pudimos enviar tu consulta en este momento. Intentá nuevamente o escribinos por WhatsApp."
+          data.message || "No pudimos enviar tu consulta en este momento."
         );
       }
-
-      setFormData(INITIAL_FORM_STATE);
-      setStatus("success");
     } catch (err) {
       setStatus("error");
       setErrorMessage(
@@ -123,7 +114,7 @@ export default function ContactoForm({
           />
         </div>
 
-        {/* Teléfono/WhatsApp y Email en 2 columnas en pantallas >= sm */}
+        {/* Teléfono/WhatsApp y Email */}
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label
@@ -186,9 +177,8 @@ export default function ContactoForm({
             disabled={isLoading}
             value={formData.tipoTrabajo}
             onChange={handleChange}
-            className={`${inputBaseClasses} cursor-pointer ${
-              formData.tipoTrabajo === "" ? "text-zinc-500" : "text-zinc-100"
-            }`}
+            className={`${inputBaseClasses} cursor-pointer ${formData.tipoTrabajo === "" ? "text-zinc-500" : "text-zinc-100"
+              }`}
           >
             <option value="" disabled className="bg-zinc-950 text-zinc-500">
               Seleccioná una categoría...

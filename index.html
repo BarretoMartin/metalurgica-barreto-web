@@ -365,10 +365,14 @@
             </div>
             <div class="contacto-grid">
                 <div class="form-container">
-                    <form>
+                    <form action="https://api.web3forms.com/submit" method="POST" id="contact-form">
+                        <!-- Tu Access Key de Web3Forms -->
+                        <input type="hidden" name="access_key" value="a52d0ee7-dab2-4ae5-90aa-cfdfde8d72ec">
+                        <input type="hidden" name="subject" value="Nueva consulta web - Metalúrgica Barreto">
+
                         <div class="form-group">
                             <label for="nombre">Nombre:</label>
-                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre o empresa"
+                            <input type="text" id="nombre" name="name" placeholder="Tu nombre o empresa"
                                 autocomplete="name" required>
                         </div>
                         <div class="form-group">
@@ -378,8 +382,8 @@
                         </div>
                         <div class="form-group">
                             <label for="mensaje">Mensaje:</label>
-                            <textarea id="mensaje" name="mensaje"
-                                placeholder="Cuéntanos qué necesitas: estructura metálica para casa, canaletas, cenefas, corte láser o instalación de eólicos..."
+                            <textarea id="mensaje" name="message"
+                                placeholder="Cuéntanos qué necesitas: estructuras metálicas para casa, zinguería en general, corte láser o instalación de eólicos..."
                                 required></textarea>
                         </div>
                         <button type="submit" class="btn btn-submit">Enviar mensaje</button>
@@ -532,22 +536,54 @@
         };
 
         // Form submission
-        const contactForm = document.querySelector('#contacto form');
+        // Envió asíncrono a Web3Forms con Toast flotante
+        const contactForm = document.querySelector('#contact-form');
         if (contactForm) {
-            contactForm.addEventListener('submit', (e) => {
+            contactForm.addEventListener('submit', async (e) => {
                 e.preventDefault();
 
-                // Get form values
+                const submitBtn = contactForm.querySelector('button[type="submit"]');
                 const nombre = document.getElementById('nombre').value.trim();
+                const data = new FormData(contactForm);
 
-                showToast({
-                    title: '¡Mensaje enviado!',
-                    description: `Gracias por contactarnos, ${nombre}. Nos comunicaremos pronto.`,
-                    type: 'success'
-                });
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Enviando...';
 
-                // Reset form
-                contactForm.reset();
+                try {
+                    const response = await fetch(contactForm.action, {
+                        method: 'POST',
+                        body: data,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    const result = await response.json();
+
+                    if (response.ok && result.success) {
+                        showToast({
+                            title: '¡Mensaje enviado!',
+                            description: `Gracias por contactarnos, ${nombre}. Nos comunicaremos pronto.`,
+                            type: 'success'
+                        });
+                        contactForm.reset();
+                    } else {
+                        showToast({
+                            title: 'Error al enviar',
+                            description: result.message || 'Hubo un problema procesando tu mensaje.',
+                            type: 'error'
+                        });
+                    }
+                } catch (error) {
+                    showToast({
+                        title: 'Error de conexión',
+                        description: 'Verificá tu conexión a internet e intentá nuevamente.',
+                        type: 'error'
+                    });
+                } finally {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Enviar mensaje';
+                }
             });
         }
 
