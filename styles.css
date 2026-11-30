@@ -1,24 +1,27 @@
 /* ==========================================================================
-   Variables, Modo Oscuro Profundo y Acentos Luminosos
+   Variables - Opción A: Verde Láser & Carbono
+   ========================================================================== */
+/* ==========================================================================
+   Variables - Opción B: Verde Oliva Industrial & Grafito
    ========================================================================== */
 :root {
-    --bg-base: #0b0c10;
-    --bg-surface: #111319;
-    --bg-card: #161820;
-    --bg-card-elevated: #1c1f29;
-    --bg-input: #1d2029;
+    --bg-base: #0b0f0d;
+    --bg-surface: #141a16;
+    --bg-card: #1c241e;
+    --bg-card-elevated: #253028;
+    --bg-input: #161e18;
 
-    --accent: #FFB700;
-    --accent-bright: #FFD24C;
-    --accent-hover: #e6a800;
-    --accent-gradient: linear-gradient(135deg, #FFD24C 0%, #FFB700 55%, #F59E0B 100%);
+    --accent: #84cc16;
+    --accent-bright: #a3e635;
+    --accent-hover: #65a30d;
+    --accent-gradient: linear-gradient(135deg, #a3e635 0%, #84cc16 55%, #65a30d 100%);
 
-    --text-primary: #e5e7eb;
+    --text-primary: #f7fee7;
     --text-secondary: #a1a1aa;
 
     --border-subtle: rgba(255, 255, 255, 0.08);
-    --border-accent: rgba(255, 183, 0, 0.22);
-    --border-hover: rgba(255, 183, 0, 0.5);
+    --border-accent: rgba(132, 204, 22, 0.3);
+    --border-hover: rgba(132, 204, 22, 0.6);
     --border-input: rgba(255, 255, 255, 0.12);
 
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -31,7 +34,7 @@
     --radius-md: 18px;
     --radius-lg: 24px;
 
-    /* Sombras multicapa y brillo luminoso */
+    /* Sombras y Brillo Verde Lima/Oliva */
     --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35),
         inset 0 1px 0 rgba(255, 255, 255, 0.05);
     --shadow-md: 0 16px 36px -10px rgba(0, 0, 0, 0.55),
@@ -40,11 +43,11 @@
     --shadow-lg: 0 26px 56px -14px rgba(0, 0, 0, 0.72),
         0 10px 24px -6px rgba(0, 0, 0, 0.45),
         inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --shadow-glow: 0 0 28px rgba(255, 183, 0, 0.36),
+    --shadow-glow: 0 0 28px rgba(132, 204, 22, 0.35),
         0 10px 24px -6px rgba(0, 0, 0, 0.5);
     --shadow-card-glow: 0 20px 44px -12px rgba(0, 0, 0, 0.65),
-        0 0 32px -8px rgba(255, 183, 0, 0.22),
-        inset 0 1px 0 rgba(255, 210, 76, 0.18);
+        0 0 32px -8px rgba(132, 204, 22, 0.22),
+        inset 0 1px 0 rgba(163, 230, 53, 0.18);
 
     --transition-base: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
@@ -90,15 +93,14 @@ img {
     position: relative;
 }
 
-/* Atmósfera oscura con resplandor sutil */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     background-image:
-        radial-gradient(ellipse 75% 50% at 50% -10%, rgba(255, 183, 0, 0.1) 0%, transparent 65%),
-        radial-gradient(circle at 12% 35%, rgba(56, 189, 248, 0.04) 0%, transparent 38%),
-        radial-gradient(circle at 88% 78%, rgba(255, 183, 0, 0.06) 0%, transparent 40%);
+        radial-gradient(ellipse 75% 50% at 50% -10%, rgba(132, 204, 22, 0.12) 0%, transparent 65%),
+        radial-gradient(circle at 12% 35%, rgba(163, 230, 53, 0.05) 0%, transparent 38%),
+        radial-gradient(circle at 88% 78%, rgba(132, 204, 22, 0.06) 0%, transparent 40%);
     z-index: -1;
     pointer-events: none;
 }
@@ -238,31 +240,31 @@ body::before {
     gap: 1rem;
 }
 
-.logo h1,
+.logo a,
 .logo .logo-text {
     display: inline-block;
-    margin: 0;
     text-decoration: none;
-    font-family: var(--font-display);
-    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-    color: var(--accent);
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
     font-weight: 700;
-    letter-spacing: 0.04em;
-    line-height: 1.1;
+    color: var(--text-primary);
+    letter-spacing: 0.02em;
     position: relative;
-    text-shadow: 0 0 18px rgba(255, 183, 0, 0.25);
+    padding-bottom: 4px;
 }
 
-.logo h1::after,
+/* Línea completa que cubre toda la marca de extremo a extremo */
+.logo a::after,
 .logo .logo-text::after {
     content: "";
     position: absolute;
-    bottom: -5px;
+    bottom: 0;
     left: 0;
-    width: 34px;
+    width: 100%;
     height: 2px;
     background: var(--accent-gradient);
     border-radius: 999px;
+    box-shadow: 0 0 12px var(--accent);
 }
 
 .menu-toggle {
