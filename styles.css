@@ -603,12 +603,12 @@ body::before {
 .bento-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: clamp(1.25rem, 2.2vw, 1.75rem);
+    gap: 1.25rem;
 }
 
 .bento-card {
     background: linear-gradient(160deg, rgba(28, 31, 41, 0.92) 0%, rgba(20, 22, 29, 0.96) 100%);
-    padding: clamp(1.75rem, 3.2vw, 2.5rem);
+    padding: 1.5rem 1.75rem;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-subtle);
     box-shadow: var(--shadow-md);
@@ -648,7 +648,8 @@ body::before {
     display: grid;
     grid-template-columns: 1.08fr 0.92fr;
     align-items: stretch;
-    gap: clamp(1.5rem, 3vw, 2.25rem);
+    gap: 1.5rem;
+    align-items: center;
 }
 
 .bento-body {
@@ -674,7 +675,8 @@ body::before {
 .bento-wide .bento-media {
     margin: 0;
     aspect-ratio: auto;
-    min-height: 250px;
+    min-height: 200px;
+    max-height: 470px;
     height: 100%;
 }
 
@@ -729,12 +731,12 @@ body::before {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 .servicio-icon {
-    width: 58px;
-    height: 58px;
+    width: 48px;
+    height: 48px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -765,24 +767,24 @@ body::before {
 
 .bento-card h3 {
     color: var(--text-primary);
-    margin: 0 0 0.75rem;
+    margin: 0 0 0.5rem;
     font-family: var(--font-display);
-    font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
     line-height: 1.15;
     font-weight: 700;
     letter-spacing: 0.01em;
 }
 
 .bento-featured h3 {
-    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+    font-size: clamp(1.4rem, 2.1vw, 1.75rem);
     color: var(--text-primary);
 }
 
 .bento-card p {
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.55;
     margin: 0;
-    font-size: 0.98rem;
+    font-size: 0.94rem;
 }
 
 /* ==========================================================================
@@ -1241,8 +1243,9 @@ footer p::after {
         order: -1;
         aspect-ratio: 16 / 10;
         min-height: 0;
+        max-height: none;
         height: auto;
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.25rem;
     }
 
     .capacidad-bento .capacidad-card:nth-child(3),
