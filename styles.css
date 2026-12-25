@@ -212,24 +212,28 @@ body::before {
    Navbar y Menú Responsive
    ========================================================================== */
 .navbar {
+    height: 70px;
+    display: flex;
     position: fixed;
+    align-items: center;
+    padding: 0;
     top: 0;
     left: 0;
     width: 100%;
-    background-color: rgba(11, 12, 16, 0.72);
+    background-color: rgba(11, 15, 13, 0.82);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    padding: 1rem 0;
+    padding: 0.85rem 0;
     z-index: 1000;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 2px solid var(--accent);
     transition: padding var(--transition-base),
         background-color var(--transition-base),
         box-shadow var(--transition-base);
 }
 
 .navbar.scrolled {
-    background-color: rgba(11, 12, 16, 0.92);
-    padding: 0.75rem 0;
+    background-color: rgba(11, 15, 13, 0.95);
+    padding: 0.65rem 0;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
 }
 
@@ -240,31 +244,53 @@ body::before {
     gap: 1rem;
 }
 
-.logo a,
-.logo .logo-text {
-    display: inline-block;
+.logo .logo-link,
+.logo a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
     text-decoration: none;
     font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
-    font-weight: 700;
     color: var(--text-primary);
-    letter-spacing: 0.02em;
+    line-height: 1;
     position: relative;
-    padding-bottom: 4px;
 }
 
-/* Línea completa que cubre toda la marca de extremo a extremo */
-.logo a::after,
-.logo .logo-text::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background: var(--accent-gradient);
-    border-radius: 999px;
-    box-shadow: 0 0 12px var(--accent);
+.logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+.logo-link h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    /* Misma fuente ('Space Grotesk') que .hero-title */
+    font-weight: 700;
+    /* Mismo peso en negrita */
+    font-size: 1.15rem;
+    /* Ajustá a 1.25rem si lo querés un poco más grande */
+    letter-spacing: -0.01em;
+    /* Mismo espaciado entre letras que el Hero */
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.logo-link span {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--text-secondary);
+}
+
+.logo-link strong {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--text-primary);
 }
 
 .menu-toggle {
@@ -336,79 +362,93 @@ body::before {
 }
 
 /* ==========================================================================
-   Hero Section (Split Layout 50/50 + Tipografía Oversized)
+   Hero Section (Full-Bleed con Degradado Oscuro)
    ========================================================================== */
 .hero {
-    padding: clamp(7.5rem, 11vw, 10.5rem) 0 clamp(4.5rem, 8vw, 7rem);
-    text-align: left;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9rem 0 6rem;
+    text-align: center;
     position: relative;
     overflow: hidden;
+    background-color: var(--bg-base);
 }
 
-.hero::before {
-    content: "";
+.hero-bg {
     position: absolute;
-    top: -90px;
-    right: 6%;
-    width: min(680px, 90vw);
-    height: 480px;
-    background: radial-gradient(circle, rgba(255, 183, 0, 0.14) 0%, transparent 68%);
-    filter: blur(36px);
+    inset: 0;
     z-index: 0;
+    overflow: hidden;
     pointer-events: none;
 }
 
-.hero-split {
+.hero-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Cambiá "center" por "center 20%" o "center top" para priorizar el techo de la estructura */
+    object-position: center 20%;
+    display: block;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center,
+            rgba(11, 15, 13, 0.72) 0%,
+            rgba(11, 15, 13, 0.88) 70%,
+            rgba(11, 15, 13, 0.96) 100%),
+        linear-gradient(180deg,
+            rgba(11, 15, 13, 0.55) 0%,
+            transparent 30%,
+            rgba(11, 15, 13, 0.92) 100%);
+}
+
+.hero-container {
     position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: clamp(2.5rem, 5vw, 4.5rem);
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 .hero-content {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
+    align-items: center;
+    text-align: center;
+    max-width: 960px;
+    margin: 0 auto;
 }
 
 .hero-eyebrow {
-    animation: fadeInDown 0.7s ease-out both;
-    letter-spacing: 0.12em;
+    font-size: 0.9rem;
+    padding: 0.45rem 1.15rem;
 }
 
 .hero h1.hero-title,
 .hero h2.hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.1rem, 3.8vw, 3.4rem);
-    line-height: 1.18;
-    letter-spacing: -0.01em;
-    margin: 0 0 1.25rem;
-    color: var(--text-primary);
-    font-weight: 700;
-    max-width: 650px;
-    text-wrap: balance;
-    animation: fadeInDown 0.85s ease-out 0.1s both;
+    font-size: clamp(2.8rem, 6vw, 4.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.02em;
+    max-width: 920px;
+    margin: 0 auto 1.35rem;
 }
 
 .hero p.hero-subtitle {
-    font-size: clamp(1rem, 1.5vw, 1.18rem);
-    line-height: 1.65;
-    margin: 0 0 2rem;
-    max-width: 560px;
-    color: var(--text-secondary);
-    animation: fadeInUp 0.85s ease-out 0.25s both;
+    max-width: 580px;
+    margin: 0 auto 2rem;
 }
 
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: flex-start;
+    justify-content: center;
     gap: 1rem;
-    margin-bottom: 2rem;
-    animation: fadeIn 0.9s ease-out 0.4s both;
+    margin-bottom: 0;
 }
 
 .hero-tags {
@@ -451,7 +491,6 @@ body::before {
     outline: none;
 }
 
-/* Columna Derecha Visual */
 .hero-visual {
     position: relative;
     width: 100%;
@@ -545,20 +584,20 @@ body::before {
 
 .hero-media-badge {
     position: absolute;
-    left: 1rem;
-    bottom: 1rem;
+    right: 1.5rem;
+    bottom: 0;
     z-index: 3;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    background: rgba(11, 12, 16, 0.82);
+    background: rgba(11, 15, 13, 0.85);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--border-accent);
     color: var(--text-primary);
     font-size: 0.82rem;
     font-weight: 500;
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 0.95rem;
     border-radius: 999px;
     box-shadow: var(--shadow-sm);
 }
@@ -618,23 +657,25 @@ body::before {
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    transition: transform var(--transition-base),
-        border-color var(--transition-base),
-        box-shadow var(--transition-base);
+    transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s ease,
+        box-shadow 0.45s ease;
+    will-change: transform;
 }
 
 .bento-card::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at top right, rgba(132, 204, 22, 0.12) 0%, transparent 55%);
+    background: radial-gradient(circle at top right, rgba(132, 204, 22, 0.14) 0%, transparent 60%);
     opacity: 0;
-    transition: opacity var(--transition-base);
+    transition: opacity 0.55s ease;
     pointer-events: none;
 }
 
 .bento-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--border-hover);
     box-shadow: var(--shadow-card-glow);
 }
@@ -680,6 +721,20 @@ body::before {
     height: 100%;
 }
 
+.bento-submedia,
+.bento-wide .bento-media.bento-submedia {
+    margin: auto 0 0;
+    width: 100%;
+    height: 155px;
+    min-height: 155px;
+    max-height: 155px;
+    aspect-ratio: auto;
+}
+
+.bento-card p:has(+ .bento-submedia) {
+    margin-bottom: 1.25rem;
+}
+
 .bento-media img {
     position: relative;
     z-index: 2;
@@ -687,10 +742,6 @@ body::before {
     height: 100%;
     object-fit: cover;
     transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.bento-card:hover .bento-media img {
-    transform: scale(1.05);
 }
 
 .bento-media-hint {
@@ -812,17 +863,14 @@ body::before {
 .capacidad-card {
     align-items: flex-start;
     text-align: left;
-    transition: transform var(--transition-base),
-        border-color var(--transition-base),
-        box-shadow var(--transition-base);
 }
 
 .capacidad-card:hover {
-    transform: translateY(-5px);
-    border-color: rgba(132, 204, 22, 0.6) !important;
+    transform: translateY(-4px);
+    border-color: rgba(132, 204, 22, 0.6);
     box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.65),
         0 0 32px -8px rgba(132, 204, 22, 0.25),
-        inset 0 1px 0 rgba(163, 230, 53, 0.18) !important;
+        inset 0 1px 0 rgba(163, 230, 53, 0.18);
 }
 
 .capacidad-card h3,
@@ -1222,9 +1270,20 @@ footer p::after {
    Breakpoints Responsive (Bento Grids Adaptables)
    ========================================================================== */
 @media (max-width: 1024px) {
-    .hero-split {
-        grid-template-columns: 1fr;
-        gap: 2.5rem;
+    .hero {
+        min-height: auto;
+        padding: 7.5rem 0 4.5rem;
+    }
+
+    .hero-overlay {
+        background:
+            linear-gradient(90deg, rgba(11, 15, 13, 0.95) 0%, rgba(11, 15, 13, 0.86) 65%, rgba(11, 15, 13, 0.62) 100%),
+            linear-gradient(180deg, rgba(11, 15, 13, 0.4) 0%, rgba(11, 15, 13, 0.88) 100%);
+    }
+
+    .hero-media-badge {
+        position: static;
+        margin-top: 1.5rem;
     }
 
     .bento-grid,
@@ -1246,6 +1305,15 @@ footer p::after {
         max-height: none;
         height: auto;
         margin-bottom: 1.25rem;
+    }
+
+    .bento-grid .bento-wide .bento-media.bento-submedia {
+        order: 0;
+        aspect-ratio: auto;
+        height: 155px;
+        min-height: 155px;
+        max-height: 155px;
+        margin: 1.25rem 0 0;
     }
 
     .capacidad-bento .capacidad-card:nth-child(3),
